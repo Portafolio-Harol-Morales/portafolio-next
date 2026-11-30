@@ -1,6 +1,12 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+.container {
+  width: min(calc(100% - clamp(2rem, 9vw, 8rem)), 78rem);
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
 
 @layer base {
   :root {
@@ -23,7 +29,7 @@
     --border: 240 5.9% 90%;
     --input: 240 5.9% 90%;
     --ring: 221.2 83.2% 53.3%;
-    --radius: 0.5rem;
+    --radius: 0.85rem;
   }
 
   .dark {
@@ -34,7 +40,7 @@
     --popover: 240 10% 3.9%;
     --popover-foreground: 0 0% 98%;
     --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 210 40% 98%;
+    --primary-foreground: 240 10% 3.9%;
     --secondary: 240 3.7% 15.9%;
     --secondary-foreground: 0 0% 98%;
     --muted: 240 3.7% 15.9%;
@@ -47,16 +53,154 @@
     --input: 240 3.7% 15.9%;
     --ring: 217.2 91.2% 59.8%;
   }
+
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+  html { scroll-behavior: smooth; }
+  section[id] { scroll-margin-top: 5.75rem; }
+  ::selection { color: hsl(var(--primary-foreground)); background: hsl(var(--primary)); }
+  :where(a, button):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
 }
 
-@layer base {
-  * {
-    @apply border-border;
+@layer components {
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:bg-card focus:p-3; }
+  .site-header { @apply sticky top-0 z-50 border-b bg-background/95 backdrop-blur-lg; }
+  .brand { @apply inline-flex items-center gap-3 text-sm font-semibold; }
+  .brand-mark { @apply inline-grid size-10 place-content-center rounded-lg bg-primary text-primary-foreground font-black tracking-tighter; }
+  .nav-link { @apply block text-sm font-medium text-muted-foreground transition-colors hover:text-primary; }
+  .portfolio-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(3.5rem, 8vw, 8rem);
   }
-  body {
-    @apply bg-background text-foreground;
+  .hero-copy { @apply grid gap-6; }
+  .section-label { @apply flex items-center gap-3 font-mono text-sm font-medium uppercase text-primary; letter-spacing: 0.13em; }
+  .section-label > span { @apply inline-block h-px w-7 shrink-0 bg-primary; }
+  .hero-copy h1 {
+    font-size: clamp(3.6rem, 9.2vw, 9rem);
+    font-weight: 800;
+    line-height: 0.87;
+    letter-spacing: -0.09em;
   }
-  html {
-    scroll-behavior: smooth;
+  .hero-copy h1 span { color: hsl(var(--primary)); }
+  .hero-description { @apply max-w-md text-lg leading-relaxed text-muted-foreground sm:text-xl; }
+  .hero-figure { width: min(88%, 25rem); justify-self: center; }
+  .hero-image {
+    @apply relative isolate aspect-square overflow-hidden rounded-full bg-[#070d1b] ring-1 ring-border;
+    container-type: inline-size;
+  }
+  .hero-image img {
+    object-fit: cover;
+    transform: translateY(13%);
+    mask-image: linear-gradient(to bottom, transparent, black 7%);
+  }
+  .hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, hsl(var(--primary) / 0.28), transparent 56%), linear-gradient(0deg, #09090ba0, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-editor {
+    position: absolute;
+    z-index: 1;
+    /* These bounds follow the upper monitor and its foreground silhouette. */
+    inset-block-start: 16.2cqw;
+    inset-inline-start: 14.3%;
+    width: 69%;
+    height: 43.5cqw;
+    clip-path: polygon(0 0, 99% 7%, 100% 100%, 63% 100%, 59% 94%, 54% 91%, 49% 90%, 43% 92%, 38% 95%, 34% 99%, 0 98%);
+    display: grid;
+    grid-template-columns: minmax(0, 28%) minmax(0, 1fr);
+    padding-top: 3.1cqw;
+    overflow: hidden;
+    background: #0c1629;
+    color: #edf3fd;
+    font-family: var(--font-mono);
+    font-size: clamp(0.5rem, 2.5cqw, 0.875rem);
+    line-height: 1.55;
+  }
+  .hero-editor-sidebar { min-width: 0; border-inline-end: 1px solid #263754; background: #111f36; }
+  .hero-editor-heading, .hero-editor-tabbar { min-height: 5cqw; background: #17253d; }
+  .hero-editor-heading {
+    display: flex;
+    align-items: center;
+    padding-inline: 1cqw;
+    color: #b4c7e2;
+    font-size: 0.85em;
+  }
+  .hero-editor-entry, .hero-editor-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.6cqw;
+    padding: 0.45cqw 1cqw;
+    white-space: nowrap;
+  }
+  .hero-editor-entry svg, .hero-editor-tab svg { width: 0.9em; height: 0.9em; flex: none; color: #90c2ff; }
+  .hero-editor-entry-nested { padding-inline-start: 2cqw; }
+  .hero-editor-entry-active { background: #213958; }
+  .hero-editor-tab {
+    width: max-content;
+    min-height: 5cqw;
+    border-top: 1px solid #75afff;
+    background: #0c1629;
+  }
+  .hero-editor pre { overflow-x: auto; padding: 1.2cqw 0.8cqw; }
+  .hero-editor-line::before {
+    content: attr(data-line);
+    display: inline-block;
+    min-width: 2ch;
+    margin-inline-end: 0.7cqw;
+    color: #8da4c7;
+    user-select: none;
+  }
+  .hero-code-keyword { color: #90c2ff; }
+  .hero-code-string { color: #f4cb8b; }
+  .hero-figure figcaption { @apply flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-4 text-sm text-muted-foreground; }
+  .hero-figure figcaption span { @apply inline-flex items-center gap-2; }
+  .hero-figure figcaption a { @apply font-semibold text-primary hover:underline; }
+  .portfolio-section { @apply border-t py-16 md:py-24; }
+  .section-heading { @apply mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10; }
+  .section-heading p { @apply max-w-sm text-base leading-relaxed text-muted-foreground; }
+  .section-title { font-size: clamp(2.35rem, 5vw, 4.6rem); font-weight: 750; letter-spacing: -0.075em; line-height: 1; }
+  .about-section, .skills-section { @apply bg-card; }
+  .profile-details { @apply grid gap-5 border-t pt-5 sm:grid-cols-2; }
+  .profile-details dt { @apply mb-1 text-sm font-semibold text-primary; }
+  .profile-details dd { @apply text-base; }
+  .skills-explorer { @apply grid min-w-0 overflow-hidden rounded-2xl border bg-background md:grid-cols-[17rem_minmax(0,1fr)]; }
+  .skills-categories { @apply grid content-start gap-1 border-b bg-card p-3 sm:grid-cols-2 md:grid-cols-1 md:border-r md:border-b-0 md:p-4; }
+  .skills-category {
+    @apply flex min-h-12 w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground;
+  }
+  .skills-category > svg { @apply shrink-0; }
+  .skills-category > small { @apply ml-auto font-mono text-sm font-normal; }
+  .skills-category[aria-pressed="true"] { @apply bg-primary text-primary-foreground; }
+  .skills-panel { @apply min-w-0 px-4 pt-5 pb-6 sm:px-8 sm:pt-7; }
+  .skills-panel-heading { @apply flex flex-wrap items-center justify-between gap-2 border-b pb-4; }
+  .skills-panel-heading h3 { @apply text-2xl font-semibold tracking-tight md:text-3xl; }
+  .skills-panel-heading span { @apply text-sm text-muted-foreground; }
+  .skill-list { @apply divide-y; }
+  .skill-item { @apply grid min-h-12 grid-cols-[minmax(0,1fr)_minmax(2.5rem,0.8fr)_3rem] items-center gap-2 py-2 text-sm sm:gap-4 md:text-base; }
+  .skill-name { overflow-wrap: anywhere; }
+  .skill-meter { @apply block h-2 w-full appearance-none; }
+  .skill-meter::-webkit-meter-inner-element { display: block; }
+  .skill-meter::-webkit-meter-bar { height: 0.5rem; border: 0; border-radius: 999px; background: hsl(var(--muted)); }
+  .skill-meter::-webkit-meter-optimum-value { border-radius: 999px; background: hsl(var(--primary)); }
+  .skill-meter::-moz-meter-bar { border-radius: 999px; background: hsl(var(--primary)); }
+  @supports (-moz-appearance: none) {
+    .skill-meter { border: 0; border-radius: 999px; background: hsl(var(--muted)); }
+  }
+  .skill-value { @apply text-right font-mono text-sm tabular-nums text-primary; }
+  @media (max-width: 47.99rem) {
+    .portfolio-hero { grid-template-columns: minmax(0, 1fr); }
+    .hero-copy h1 { font-size: clamp(3.6rem, 14vw, 6.5rem); }
   }
 }

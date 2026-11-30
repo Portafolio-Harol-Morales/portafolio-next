@@ -1,0 +1,9 @@
+allowBuilds:
+  '@firebase/util': true
+  '@parcel/watcher': true
+  '@swc/core': true
+  protobufjs: true
+  sharp: true
+
+overrides:
+  '@grpc/grpc-js': '>=1.13.6'

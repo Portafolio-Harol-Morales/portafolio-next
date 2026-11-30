@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { Github, Linkedin, Mail, LoaderCircle, Send, MapPin, Download, ExternalLink } from "lucide-react";
+import { Mail, LoaderCircle, Send, MapPin, Download, ExternalLink } from "lucide-react";
+import { GitHubIcon as Github, LinkedInIcon as Linkedin } from "@/components/icons/brand-icons";
 import {
   Card,
   CardContent,
@@ -67,7 +68,7 @@ export const Contactame = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    let newErrors = { name: "", email: "", subject: "", message: "" };
+    const newErrors = { name: "", email: "", subject: "", message: "" };
     let hasError = false;
 
     if (!form.name) {
@@ -157,26 +158,16 @@ export const Contactame = () => {
   ];
 
   return (
-    <section id="contacto" className="relative py-20 bg-gradient-to-b from-background via-muted/20 to-background overflow-hidden">
-      {/* Decorative background */}
-      <div className="absolute inset-0 bg-grid-slate-900/[0.04] bg-[size:40px_40px] pointer-events-none" />
-      <div className="absolute top-20 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="container relative z-10 space-y-12">
-        {/* Header */}
-        <div className="text-center space-y-4">
-          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
-            Contacto
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            ¿Tienes un proyecto en mente? Estoy disponible para colaborar en tu próxima gran idea
-          </p>
+    <section id="contacto" className="portfolio-section" aria-labelledby="contacto-titulo">
+      <div className="container">
+        <div className="section-heading">
+          <h2 id="contacto-titulo" className="section-title">Hablemos</h2>
+          <p>Cuéntame sobre tu proyecto o la oportunidad que tienes en mente.</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_1fr]">
           {/* Contact Form */}
-          <Card className="hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 border-muted/50 bg-card/50 backdrop-blur-sm">
+          <Card className="rounded-2xl shadow-none">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Mail className="h-5 w-5 text-primary" />
@@ -276,7 +267,7 @@ export const Contactame = () => {
 
           {/* Contact Info */}
           <div className="space-y-6">
-            <Card className="hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 border-muted/50 bg-card/50 backdrop-blur-sm">
+            <Card className="rounded-2xl shadow-none">
               <CardHeader>
                 <CardTitle>Información de contacto</CardTitle>
                 <CardDescription>
@@ -295,7 +286,7 @@ export const Contactame = () => {
                         <p className="font-medium text-sm text-muted-foreground">
                           {info.label}
                         </p>
-                        <p className="text-sm font-medium truncate group-hover:text-primary transition-colors">
+                        <p className="text-sm font-medium wrap-anywhere group-hover:text-primary transition-colors">
                           {info.value}
                         </p>
                       </div>
@@ -321,7 +312,7 @@ export const Contactame = () => {
               </CardContent>
             </Card>
 
-            <Card className="hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 border-muted/50 bg-gradient-to-br from-primary/5 to-primary/10 backdrop-blur-sm">
+            <Card className="rounded-2xl bg-accent shadow-none">
               <CardHeader>
                 <CardTitle>¿Listo para trabajar juntos?</CardTitle>
                 <CardDescription>
@@ -332,12 +323,12 @@ export const Contactame = () => {
                 <p className="text-sm text-muted-foreground">
                   Descarga mi currículum para conocer más sobre mi experiencia y habilidades técnicas.
                 </p>
-                <a href="/curriculum-harol-morales.pdf" download>
-                  <Button className="w-full group" size="lg">
+                <Button asChild className="w-full group" size="lg">
+                  <a href="/curriculum-harol-morales.pdf" download>
                     <Download className="h-4 w-4 mr-2 group-hover:translate-y-1 transition-transform" />
                     Descargar CV
-                  </Button>
-                </a>
+                  </a>
+                </Button>
               </CardContent>
             </Card>
           </div>

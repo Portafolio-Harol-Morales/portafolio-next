@@ -1,136 +1,56 @@
 "use client";
-import React from "react";
+
+import { useState } from "react";
 import Link from "next/link";
-import { Button } from "./ui/button";
-import { Sun, Moon, Menu, X, Download, Code2 } from "lucide-react";
+import { Download, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
+import { Button } from "./ui/button";
 
-export const Navbar = () => {
-  const { theme, setTheme } = useTheme();
-  const [openMenu, setOpenMenu] = React.useState(false);
+const navItems = [
+  { href: "#proyectos", label: "Proyectos" },
+  { href: "#habilidades", label: "Habilidades" },
+  { href: "#experiencia", label: "Experiencia" },
+  { href: "#sobre-mi", label: "Sobre mí" },
+  { href: "#contacto", label: "Contacto" },
+];
 
-  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
-
-  const navItems = [
-    { href: "#sobre-mi", label: "Sobre mí" },
-    { href: "#proyectos", label: "Proyectos" },
-    { href: "#habilidades", label: "Habilidades" },
-    { href: "#experiencia", label: "Experiencia" },
-    { href: "#contacto", label: "Contacto" },
-  ];
-
-  const handleNavClick = () => {
-    setOpenMenu(false);
-  };
+export function Navbar() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const [openMenu, setOpenMenu] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60 shadow-sm">
-      <div className="container flex h-16 items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="group flex items-center gap-2">
-          <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
-            <Code2 className="h-5 w-5 text-primary" />
-          </div>
-          <span className="font-bold text-xl">
-            <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-              Dev
-            </span>
-            <span className="text-foreground">SLS</span>
-          </span>
+    <header className="site-header">
+      <div className="container flex min-h-18 items-center justify-between gap-3">
+        <Link href="/" className="brand" aria-label="Harol Morales, inicio" onClick={() => setOpenMenu(false)}>
+          <span className="brand-mark" aria-hidden="true">HM</span>
+          <span className="hidden sm:inline">Harol Morales</span>
         </Link>
-
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-md transition-all"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-6">
+          {navItems.map(({ href, label }) => <a className="nav-link" key={href} href={href}>{label}</a>)}
         </nav>
-
-        {/* Desktop Actions */}
-        <div className="hidden md:flex items-center gap-3">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleTheme}
-            aria-label="Cambiar tema"
-            className="hover:bg-primary/10 hover:text-primary transition-colors"
-          >
-            {theme === "dark" ? (
-              <Sun className="h-5 w-5" />
-            ) : (
-              <Moon className="h-5 w-5" />
-            )}
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" size="icon" className="rounded-full" aria-label="Cambiar tema"
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+            <Sun className="hidden dark:block" />
+            <Moon className="dark:hidden" />
           </Button>
-          <a href="/curriculum-harol-morales.pdf" download>
-            <Button className="group">
-              <Download className="h-4 w-4 mr-2 group-hover:translate-y-0.5 transition-transform" />
-              Descargar CV
-            </Button>
-          </a>
+          <Button asChild variant="outline" className="rounded-full">
+            <a href="/curriculum-harol-morales.pdf" download aria-label="Descargar CV"><Download /> CV</a>
+          </Button>
+          <Button variant="ghost" size="icon" className="rounded-full lg:hidden"
+            aria-label={openMenu ? "Cerrar menú" : "Abrir menú"} aria-expanded={openMenu}
+            aria-controls="menu-movil" onClick={() => setOpenMenu(!openMenu)}>
+            {openMenu ? <X /> : <Menu />}
+          </Button>
         </div>
-
-        {/* Mobile Menu Button */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="md:hidden hover:bg-primary/10"
-          onClick={() => setOpenMenu(!openMenu)}
-          aria-label={openMenu ? "Cerrar menú" : "Abrir menú"}
-        >
-          {openMenu ? (
-            <X className="h-5 w-5" />
-          ) : (
-            <Menu className="h-5 w-5" />
-          )}
-        </Button>
       </div>
-
-      {/* Mobile Navigation */}
-      {openMenu && (
-        <div className="md:hidden border-t bg-background/95 backdrop-blur-xl animate-in slide-in-from-top-5 duration-200">
-          <nav className="container py-4 flex flex-col gap-1">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={handleNavClick}
-                className="px-4 py-3 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-md transition-all"
-              >
-                {item.label}
-              </Link>
-            ))}
-
-            {/* Mobile Actions */}
-            <div className="flex items-center gap-2 pt-4 mt-2 border-t">
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={toggleTheme}
-                aria-label="Cambiar tema"
-                className="hover:bg-primary/10 hover:text-primary flex-shrink-0"
-              >
-                {theme === "dark" ? (
-                  <Sun className="h-5 w-5" />
-                ) : (
-                  <Moon className="h-5 w-5" />
-                )}
-              </Button>
-              <a href="/curriculum-harol-morales.pdf" download className="flex-1">
-                <Button className="w-full group">
-                  <Download className="h-4 w-4 mr-2 group-hover:translate-y-0.5 transition-transform" />
-                  Descargar CV
-                </Button>
-              </a>
-            </div>
-          </nav>
+      <nav id="menu-movil" aria-label="Navegación móvil" hidden={!openMenu} className="border-t lg:hidden">
+        <div className="container grid py-3">
+          {navItems.map(({ href, label }) => (
+            <a key={href} href={href} className="nav-link py-3" onClick={() => setOpenMenu(false)}>{label}</a>
+          ))}
         </div>
-      )}
+      </nav>
     </header>
   );
-};
+}

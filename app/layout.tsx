@@ -6,8 +6,8 @@ import { ThemeProvider } from "@/components/theme-provider"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata = {
-  title: "Harol Morales",
-  description: "Portfolio personal de Harol Morales",
+  title: "Harol Morales | Analista de sistemas y desarrollador de software",
+  description: "Portafolio de Harol Morales. Proyectos, habilidades y experiencia en análisis de sistemas y desarrollo de software.",
 }
 
 export default function RootLayout({

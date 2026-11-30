@@ -1,5 +1,5 @@
 "use client";
-import { Code, ExternalLink, Github, LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { Badge } from "./ui/badge";
 import React, { useEffect, useState } from "react";
 import {
@@ -11,7 +11,6 @@ import {
   CardTitle,
 } from "./ui/card";
 import { Button } from "./ui/button";
-import Link from "next/link";
 import { getCollectionData } from "@/services/firebaseServices";
 import {
   Dialog,
@@ -29,8 +28,6 @@ type Proyecto = {
   info: string;
   imgProjects: string[];
   logos: string[];
-  url: string;
-  github?: string;
   tecnologias: string[];
 };
 
@@ -45,62 +42,51 @@ export const Proyectos = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const dataList = await getCollectionData("InfoProyectos");
-        const proyectos: Proyecto[] = dataList.map((item: any) => ({
+        const dataList = await getCollectionData<Omit<Proyecto, "id">>("InfoProyectos");
+        const proyectos: Proyecto[] = dataList.map((item) => ({
           id: item.id,
           title: item.title ?? "",
           info: item.info ?? "",
           imgProjects: item.imgProjects ?? [],
           logos: item.logos ?? [],
-          url: item.url ?? "",
-          github: item.github ?? undefined,
           tecnologias: item.tecnologias ?? [],
         }));
         setData(proyectos);
         setLoading(false);
-      } catch (error: any) {
-        setError(error);
+      } catch (error: unknown) {
+        setError(error instanceof Error ? error : new Error("Error desconocido"));
         setLoading(false);
       }
     };
     fetchData();
   }, []);
 
-  // Reset carousel index when opening a new project
-  React.useEffect(() => {
-    setCarouselIndex(0);
-  }, [selectedProject]);
-
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center py-10">
-        <LoaderCircle className="animate-spin h-8 w-8 text-primary" />
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="text-center py-10 text-red-500">
-        Error: {error.message}
-      </div>
-    );
-  }
-
   return (
-    <section id="proyectos" className="py-16 container space-y-8">
-      <div className="flex items-center gap-2">
-        <Code className="h-6 w-6 text-primary" />
-        <h2 className="text-3xl font-bold">Proyectos destacados</h2>
+    <section id="proyectos" className="portfolio-section container" aria-labelledby="proyectos-titulo">
+      <div className="section-heading">
+        <h2 id="proyectos-titulo" className="section-title">Proyectos destacados</h2>
+        <p>Selección de aplicaciones y productos en los que he trabajado.</p>
       </div>
+      {loading && (
+        <p role="status" className="flex items-center gap-3 rounded-xl border bg-card p-5 text-muted-foreground">
+          <LoaderCircle className="size-5 animate-spin text-primary" aria-hidden="true" />
+          Cargando proyectos…
+        </p>
+      )}
+      {!loading && (error || data.length === 0) && (
+        <p role="status" className="rounded-xl border bg-card p-5 text-muted-foreground">
+          {error ? "No se pudieron cargar los proyectos." : "Aún no hay proyectos publicados."}
+        </p>
+      )}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {data.map((project) => (
-          <Card key={project.id} className="overflow-hidden">
+          <Card key={project.id} className="flex flex-col overflow-hidden rounded-2xl shadow-none">
             <div className="aspect-video bg-muted relative flex items-center justify-center">
               <img
-                src={project.imgProjects[3]}
+                src={project.imgProjects[3] || project.imgProjects[0] || "/placeholder.svg"}
                 alt={project.title}
                 className="object-cover w-full h-full"
+                loading="lazy"
               />
             </div>
             <CardHeader>
@@ -118,35 +104,14 @@ export const Proyectos = () => {
                 ))}
               </div>
             </CardContent>
-            <CardFooter className="flex flex-wrap gap-2 justify-between">
-              {project.github && (
-                <Button variant="outline" size="sm" asChild>
-                  <Link
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Github className="mr-2 h-4 w-4" />
-                    Código
-                  </Link>
-                </Button>
-              )}
-              {project.url && (
-                <Button size="sm" asChild>
-                  <Link
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Ver
-                    <ExternalLink className="mr-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              )}
+            <CardFooter className="mt-auto flex flex-wrap gap-2">
               <Button
                 size="sm"
                 variant="secondary"
-                onClick={() => setSelectedProject(project)}
+                onClick={() => {
+                  setCarouselIndex(0);
+                  setSelectedProject(project);
+                }}
               >
                 Más información
               </Button>
@@ -267,43 +232,10 @@ export const Proyectos = () => {
                   ))}
                 </div>
               </div>
-              <DialogFooter className="flex flex-wrap gap-2 justify-center md:justify-end">
-                {selectedProject.github && (
-                  <Button variant="outline" size="sm" asChild>
-                    <Link
-                      href={selectedProject.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Github className="mr-2 h-4 w-4" />
-                      Código
-                    </Link>
-                  </Button>
-                )}
-
-                <div className="flex gap-2 justify-end">
-                  {selectedProject.url && (
-                    <Button size="sm" asChild>
-                      <Link
-                        href={selectedProject.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Ver
-                        <ExternalLink className="mr-2 h-4 w-4" />
-                      </Link>
-                    </Button>
-                  )}
-                  <DialogClose asChild>
-                    <Button
-                      size="sm"
-                      variant="destructive"
-                      onClick={() => setSelectedProject(null)}
-                    >
-                      Cerrar
-                    </Button>
-                  </DialogClose>
-                </div>
+              <DialogFooter>
+                <DialogClose asChild>
+                  <Button size="sm" variant="outline">Cerrar</Button>
+                </DialogClose>
               </DialogFooter>
             </>
           )}
