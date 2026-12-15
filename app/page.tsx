@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ChevronDown, ChevronRight, Download, FileCode2, Folder, FolderOpen, MapPin } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
-import { Proyectos } from "@/components/Proyectos";
 import { Skills } from "@/components/Skills";
 import { Footer } from "@/components/Footer";
 import { Experiencia } from "@/components/Experiencia";
@@ -21,11 +20,8 @@ export default function Home() {
             <p className="hero-description">
               Desarrollo aplicaciones web, sistemas empresariales y aplicaciones móviles híbridas.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div>
               <Button asChild size="lg" className="rounded-full px-6">
-                <a href="#proyectos">Ver proyectos</a>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="rounded-full px-5">
                 <a href="/curriculum-harol-morales.pdf" download>
                   <Download aria-hidden="true" /> Descargar CV
                 </a>
@@ -63,7 +59,6 @@ export default function Home() {
           </figure>
         </section>
 
-        <Proyectos />
         <Skills />
         <Experiencia />
 

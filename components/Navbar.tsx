@@ -7,7 +7,6 @@ import { useTheme } from "next-themes";
 import { Button } from "./ui/button";
 
 const navItems = [
-  { href: "#proyectos", label: "Proyectos" },
   { href: "#habilidades", label: "Habilidades" },
   { href: "#experiencia", label: "Experiencia" },
   { href: "#sobre-mi", label: "Sobre mí" },
